@@ -1,5 +1,5 @@
 // abre sem internet: tenta a rede primeiro e usa a cópia guardada quando não há conexão
-const C='leitura-10';
+const C='leitura-11';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest.webmanifest','icone-192.png','img/c0.webp','img/c1.webp','img/c10.webp','img/c2.webp','img/c3.webp','img/c4.webp','img/c5.webp','img/c6.webp','img/c7.webp','img/c8.webp','img/c9.webp','img/h0.webp','img/h1.webp','img/h10.webp','img/h2.webp','img/h3.webp','img/h4.webp','img/h5.webp','img/h6.webp','img/h7.webp','img/h8.webp','img/h9.webp','img/m0.webp','img/m1.webp','img/m10.webp','img/m2.webp','img/m3.webp','img/m4.webp','img/m5.webp','img/m6.webp','img/m7.webp','img/m8.webp','img/m9.webp'])))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('leitura-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{if(r.ok||r.type==='opaque'){const k=r.clone();e.waitUntil(caches.open(C).then(c=>c.put(e.request,k)))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:e.request.mode==='navigate'}).then(r=>r||Response.error())))});
